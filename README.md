@@ -1,293 +1,295 @@
 # Blockchain-Based Integrity Verification with Merkle Trees
 
-This repository contains the smart contracts, verification scripts, security tests, and experimental results developed for a blockchain-based integrity verification system for object detection outputs.
+This repository contains the smart contracts, verification scripts, security tests, and experimental results developed for a blockchain-assisted integrity verification system for remote sensing object detection outputs.
 
 ## Project Overview
 
-The proposed system aims to protect object detection results against unauthorized modification and provide verifiable data integrity using cryptographic and blockchain-based mechanisms.
+The proposed system aims to protect object detection outputs against unauthorized modification using cryptographic and blockchain-based verification mechanisms.
 
 The main components of the system are:
 
 - SHA-256 hashing of JSON detection outputs
 - RSA digital signatures
 - Authorized signer verification
+- Signer authorization and revocation
 - Merkle Tree construction
 - Merkle Proof generation and verification
 - Blockchain-based Merkle Root registration
 - Provenance metadata verification
-- Manipulation and security attack tests
+- Security and manipulation tests
 - Blockchain performance experiments
-- Merkle Tree scalability experiments
-- Batch size performance analysis
+- Merkle scalability experiments
+- Batch size optimization experiments
+- Ethereum Sepolia Testnet validation
 
 ## Dataset Information
 
-The experiments use object detection outputs derived from the DIOR remote sensing dataset.
+The source object detection output file, veri.json, contains:
 
-The complete DIOR dataset contains 23,463 images.
-
-In this study, **2,229 unique images** were processed and converted into JSON detection outputs.
-
-The processed data contains:
-
-- 2,229 JSON files
-- 2,229 unique image records
 - 12,210 object detection records
-- 0 empty JSON files
+- 2,229 unique image names
 
-Therefore, **N = 2229** represents the number of images whose object detection outputs were used in the blockchain verification experiments.
+The source file was separated into individual JSON files according to image names, resulting in 2,229 JSON files.
 
-It does **not** represent the complete official DIOR test split.
+Therefore, N = 2229 represents the number of unique images with detection records available in the source JSON file.
 
-The full DIOR dataset and the complete collection of 2,229 detection output files are not included in this repository.
+This value does not represent the complete official DIOR test split.
 
-Only a small number of sample JSON files are provided for reproducibility.
+The exact origin of this image subset and the original object detection inference coverage have not yet been independently confirmed.
+
+The complete DIOR dataset and the complete collection of detection outputs are intentionally excluded from this repository.
 
 ## Repository Structure
 
 ```text
 blockchain-merkle-verification/
-│
-├── contracts/
-│   ├── MerkleRegistry.sol
-│   ├── SignerRegistry.sol
-│   ├── BatchRegistry.sol
-│   └── BenchmarkRegistry.sol
-│
-├── scripts/
-│   ├── generate_keys.py
-│   ├── sign_json.py
-│   ├── verify_signature.py
-│   ├── merkle_tree.py
-│   ├── merkle_proof.py
-│   ├── invalid_merkle_proof.py
-│   ├── security_test_suite.py
-│   ├── create_provenance.py
-│   ├── verify_provenance.py
-│   ├── provenance_attack_tests.py
-│   ├── signer_lifecycle_test.py
-│   ├── real_blockchain_benchmark.py
-│   ├── merkle_scalability_test.py
-│   └── batch_size_benchmark.py
-│
-├── sample_json/
-│   ├── original/
-│   │   └── 00003.json
-│   │
-│   └── modified/
-│       └── 00003.json
-│
-├── results/
-│   ├── security_test_results.csv
-│   ├── real_blockchain_benchmark_raw.csv
-│   ├── real_blockchain_benchmark_summary.csv
-│   ├── merkle_scalability_raw.csv
-│   ├── merkle_scalability_summary.csv
-│   ├── provenance_attack_results.csv
-│   ├── signer_lifecycle_results.csv
-│   ├── batch_size_benchmark_raw.csv
-│   └── batch_size_benchmark_summary.csv
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+|
+|-- contracts/
+|   |-- MerkleRegistry.sol
+|   |-- SignerRegistry.sol
+|   |-- BatchRegistry.sol
+|   |-- BenchmarkRegistry.sol
+|
+|-- scripts/
+|   |-- generate_keys.py
+|   |-- sign_json.py
+|   |-- verify_signature.py
+|   |-- merkle_tree.py
+|   |-- merkle_proof.py
+|   |-- invalid_merkle_proof.py
+|   |-- security_test_suite.py
+|   |-- create_provenance.py
+|   |-- verify_provenance.py
+|   |-- provenance_attack_tests.py
+|   |-- signer_lifecycle_test.py
+|   |-- merkle_scalability_test.py
+|   |-- real_blockchain_benchmark.py
+|   |-- batch_size_benchmark.py
+|   |-- real_blockchain_benchmark_verified.py
+|   |-- batch_size_benchmark_verified_v2.py
+|   |-- sepolia_merkle_measurement_v2.py
+|   |-- sepolia_individual_proof_test.py
+|
+|-- sample_json/
+|   |-- original/
+|   |   |-- 00003.json
+|   |-- modified/
+|       |-- 00003.json
+|
+|-- results/
+|   |-- Verified experimental results
+|   |-- Transaction audit records
+|   |-- Sepolia measurement records
+|   |-- Security test results
+|   |-- legacy_unverified/
+|
+|-- requirements.txt
+|-- .gitignore
+|-- README.md
 ```
 
 ## Requirements
 
-The project requires Python 3.
+The project requires Python 3 and the following Python packages:
 
-The main Python packages used in the experiments are:
+- web3
+- cryptography
+- python-dotenv
+- pandas
 
-- `web3`
-- `cryptography`
-- `python-dotenv`
-- `pandas`
+The blockchain experiments were conducted using:
 
-For blockchain experiments, a local Ethereum-compatible blockchain environment such as Ganache can be used.
-
-The Solidity smart contracts can be compiled and deployed using Remix IDE.
+- Ganache
+- Remix IDE
+- Solidity
+- MetaMask
+- Ethereum Sepolia Testnet
+- Etherscan
 
 ## Installation
 
-Clone or download the repository and open a terminal in the project directory.
+Clone the repository:
 
-Install the required Python packages with:
+```bash
+git clone https://github.com/ezofidel/blockchain-merkle-verification.git
+```
+
+Open the project directory:
+
+```bash
+cd blockchain-merkle-verification
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-A local Ethereum blockchain can be started using Ganache.
+## Local Blockchain Configuration
 
-The smart contracts located in the `contracts/` directory can be compiled and deployed using Remix IDE.
+The verified local blockchain experiments use Ganache.
 
-When using Ganache, the RPC endpoint may typically be similar to:
+RPC endpoint:
 
 ```text
 http://127.0.0.1:7545
 ```
 
-Contract addresses may change whenever the contracts are redeployed.
+Chain ID:
 
-Therefore, blockchain connection settings and contract addresses used by the Python scripts should be updated according to the local environment.
+```text
+1337
+```
 
-## Basic Verification Workflow
+The BenchmarkRegistry.sol smart contract should be compiled and deployed using Remix IDE.
 
-The basic integrity verification process consists of the following steps:
+Compiler settings used for the updated benchmark:
 
-1. Read the original JSON object detection output.
+- Solidity compiler: 0.8.31
+- EVM version: Paris
+- Optimization: Disabled
+
+Contract addresses must be updated whenever a new contract is deployed or the local blockchain is reset.
+
+A valid contract address from a previous Ganache session may no longer contain deployed bytecode after a workspace reset.
+
+## Integrity Verification Workflow
+
+The integrity verification workflow consists of the following stages:
+
+1. Read the JSON detection output.
 2. Convert the JSON data into a canonical representation.
-3. Calculate the SHA-256 hash of the canonical JSON data.
-4. Sign the data using an RSA private key.
-5. Verify the digital signature using the corresponding RSA public key.
-6. Check whether the signer is authorized.
-7. Construct a Merkle Tree from multiple detection outputs.
-8. Generate a Merkle Proof for an individual JSON record.
-9. Verify the Merkle Proof against the corresponding Merkle Root.
-10. Retrieve or compare the Merkle Root registered on the blockchain.
-11. Accept the record only if all verification stages are successful.
+3. Calculate its SHA-256 hash.
+4. Generate an RSA digital signature.
+5. Verify the digital signature.
+6. Verify signer authorization.
+7. Construct the Merkle Tree.
+8. Generate a Merkle Proof.
+9. Verify the Merkle Proof.
+10. Compare the calculated Merkle Root with the root registered on the blockchain.
 
-This architecture enables both individual integrity verification and efficient batch-based blockchain registration.
+A record is accepted only when the required verification checks are successful.
 
 ## JSON Hashing
 
-The JSON detection outputs are transformed into a canonical representation before hashing.
+JSON files are converted into a canonical representation using sorted keys and compact separators.
 
-Canonical representation is used to ensure that logically identical JSON data produces the same hash value regardless of formatting differences.
+SHA-256 is then used to calculate a deterministic hash of the canonical JSON data.
 
-SHA-256 is then used to generate the hash value.
-
-Any modification to fields such as:
-
-- file name
-- class ID
-- confidence score
-- bounding box coordinates
-
-produces a different hash value.
-
-This allows manipulated object detection outputs to be detected.
+Changes to detection information, including class identifiers, confidence scores, image names, or bounding box coordinates, result in different hash values.
 
 ## Digital Signature Verification
 
-RSA digital signatures are used to verify the authenticity of JSON detection outputs.
+RSA digital signatures provide authenticity verification for the detection outputs.
 
-A private key is used to sign the data, while the corresponding public key is used for verification.
+The private key is used for signing, and the corresponding public key is used for signature verification.
 
-If the JSON file is modified after signing, the signature verification fails.
+Modified JSON files fail signature verification when checked against the original signature.
 
-Private keys used during the experiments are intentionally excluded from this repository.
+Private keys are not required to be distributed with the repository.
 
-Users who want to reproduce the tests should generate their own test key pair locally.
+Test keys should be generated locally.
 
 ## Authorized Signer Verification
 
-The system also includes signer authorization control.
+SignerRegistry.sol manages authorized signer fingerprints.
 
-A signer fingerprint can be registered in the `SignerRegistry` smart contract.
-
-The system supports:
+The supported operations include:
 
 - Signer authorization
 - Signer revocation
 - Authorized signer verification
-- Rejection of never-authorized signers
+- Rejection of unauthorized signers
 
-This prevents a mathematically valid signature produced by an unauthorized attacker from being accepted by the system.
+A mathematically valid signature alone is not sufficient for acceptance when signer authorization is required.
 
-## Merkle Tree Verification
+## Merkle Tree Construction
 
-Instead of storing every JSON hash individually on the blockchain, multiple hashes can be combined using a Merkle Tree.
+Each canonical JSON hash represents a leaf node in the Merkle Tree.
 
-Each JSON hash represents a leaf node.
+Parent nodes are generated using SHA-256 over the concatenated binary hashes of their child nodes.
 
-The hashes are recursively combined until a single value called the **Merkle Root** is produced.
+If a tree level contains an odd number of nodes, the final node is duplicated.
 
-The Merkle Root can then be registered on the blockchain using only one transaction.
+The resulting Merkle Root represents the collection of detection outputs.
 
-This approach significantly reduces:
+The Merkle Root calculated from the original 2,229 JSON files is:
 
-- Number of blockchain transactions
-- Gas consumption
-- Blockchain registration time
+```text
+d429174472ed5bb99b7849a3a9112849ad55b73f149848dd3044c209c2781db2
+```
 
-while still allowing individual records to be verified using Merkle Proofs.
+Instead of registering every JSON hash individually, the proposed method registers a single Merkle Root for each batch.
 
-## Merkle Proof
+## Merkle Proof Verification
 
-A Merkle Proof allows an individual JSON record to be verified without storing every record hash separately on the blockchain.
+A Merkle Proof contains the sibling hashes and their positions required to reconstruct the Merkle Root from an individual leaf hash.
 
-The verification process checks whether a specific JSON hash belongs to the Merkle Tree represented by the registered Merkle Root.
+Proof generation and verification are performed off-chain in Python.
 
-The experiments include both:
+The blockchain provides the registered Merkle Root as an integrity reference.
 
-- Valid Merkle Proof verification
-- Invalid Merkle Proof attack simulation
+This architecture reduces blockchain storage and transaction requirements while supporting individual record verification.
 
-A modified or invalid proof is rejected.
-
-## Blockchain Registration
-
-The Merkle Root is registered on an Ethereum-compatible blockchain through Solidity smart contracts.
-
-The repository contains the following smart contracts:
+## Smart Contracts
 
 ### MerkleRegistry.sol
 
-Stores and retrieves Merkle Root values associated with batch identifiers.
+Stores and retrieves Merkle Roots associated with batch identifiers.
+
+This contract was also deployed on the Ethereum Sepolia Testnet.
 
 ### SignerRegistry.sol
 
-Manages authorized signer fingerprints and supports signer authorization and revocation.
+Manages signer authorization and revocation.
 
 ### BatchRegistry.sol
 
-Stores Merkle Roots generated for different batches.
+Contains the earlier batch registration implementation.
+
+The updated verified batch-size experiments use BenchmarkRegistry.sol instead.
 
 ### BenchmarkRegistry.sol
 
-Supports performance comparison between individual hash registration and Merkle Root registration.
+The updated benchmark contract supports:
+
+- Individual hash registration
+- Merkle Root registration
+- Individual hash retrieval
+- Merkle Root retrieval
+- Owner-based access control
+- Registration events
+
+The updated performance experiments verify that stored values can be successfully retrieved from the blockchain.
 
 ## Security Tests
 
-The project includes several security experiments designed to evaluate the proposed verification architecture.
+The main security test suite includes:
 
-The tested scenarios include:
-
-- Normal unmodified JSON
-- Modified JSON
-- Invalid digital signature
-- Unauthorized signer
-- Invalid Merkle Proof
-- Provenance metadata manipulation
-- Authorized signer
-- Never-authorized attacker
-- Revoked signer
-
-The main security test suite evaluates five fundamental scenarios:
-
-1. Normal data
+1. Original JSON with valid verification information
 2. Modified JSON
-3. Invalid signature
+3. Invalid digital signature
 4. Unauthorized signer
 5. Invalid Merkle Proof
 
-The expected behavior is that only the original valid record is accepted.
+The expected results are acceptance of the original valid record and rejection of manipulated or unauthorized records.
 
-All manipulated or unauthorized cases should be rejected.
+Additional security experiments include provenance manipulation and signer lifecycle tests.
 
-The security test results are available in:
+Results are provided in:
 
 ```text
 results/security_test_results.csv
+results/provenance_attack_results.csv
+results/signer_lifecycle_results.csv
 ```
 
 ## Provenance Verification
 
-The system also includes provenance metadata to provide additional information about the origin and processing history of the detection output.
+Provenance metadata provides additional information about the origin and processing history of detection outputs.
 
-Example provenance fields include:
+The provenance record includes:
 
 - Image ID
 - Model name
@@ -298,131 +300,119 @@ Example provenance fields include:
 
 The provenance record is digitally signed.
 
-Manipulation tests were performed by modifying individual provenance fields.
+Manipulation tests evaluate changes to each provenance field.
 
-The tested manipulation scenarios include changes to:
+Modified provenance records are rejected during verification.
 
-- `image_id`
-- `model`
-- `model_version`
-- `timestamp`
-- `batch_id`
-- `json_hash`
-
-Modified provenance records are expected to fail verification.
-
-The results are available in:
-
-```text
-results/provenance_attack_results.csv
-```
+Unconfirmed model metadata should not be interpreted as a verified model version.
 
 ## Signer Lifecycle Tests
 
-Signer authorization lifecycle experiments were also performed.
+The signer lifecycle experiments evaluate:
 
-The tested cases include:
+- Authorized signer: ACCEPTED
+- Never-authorized attacker: REJECTED
+- Revoked signer: REJECTED
 
-1. Authorized signer
-2. Never-authorized attacker
-3. Revoked signer
+These tests demonstrate the importance of signer authorization in addition to cryptographic signature validity.
 
-The expected results are:
+## Updated Verified Blockchain Benchmark
 
-- Authorized signer → ACCEPTED
-- Never-authorized attacker → REJECTED
-- Revoked signer → REJECTED
+The blockchain performance experiments were repeated using an updated verification procedure.
 
-The results are available in:
+The following checks were added:
 
-```text
-results/signer_lifecycle_results.csv
-```
+- Deployed smart contract bytecode verification
+- Contract owner verification
+- Unique registration identifiers
+- Transaction receipt status verification
+- Blockchain storage readback verification
+- Transaction hash recording
+- Gas consumption recording
 
-## Performance Experiments
-
-The repository contains performance experiments comparing two blockchain registration approaches.
-
-### Individual Blockchain Registration
-
-In the traditional approach, each object detection output hash is registered using a separate blockchain transaction.
-
-For example:
-
-```text
-100 records  → 100 blockchain transactions
-1000 records → 1000 blockchain transactions
-2229 records → 2229 blockchain transactions
-```
-
-### Merkle-Based Blockchain Registration
-
-In the proposed Merkle-based approach, multiple JSON hashes are combined into a single Merkle Root.
-
-Only one Merkle Root is registered on the blockchain.
-
-For example:
-
-```text
-100 records  → 1 blockchain transaction
-1000 records → 1 blockchain transaction
-2229 records → 1 blockchain transaction
-```
-
-This significantly reduces blockchain transaction overhead.
-
-## Blockchain Benchmark
-
-Real blockchain transaction experiments were performed using the following dataset sizes:
+The verified benchmark includes three dataset sizes:
 
 - N = 100
 - N = 1000
 - N = 2229
 
-Each experiment was repeated multiple times.
+Each experiment was repeated five times.
 
-The following measurements were collected:
+A total of 16,660 benchmark transactions were performed:
 
-- Number of blockchain transactions
-- Total gas consumption
-- Blockchain registration time
-- Merkle Tree construction time
+- 16,645 individual hash registrations
+- 15 Merkle Root registrations
 
-The results are available in:
+All benchmark records passed the transaction status and storage readback checks.
 
-```text
-results/real_blockchain_benchmark_raw.csv
-results/real_blockchain_benchmark_summary.csv
-```
+## Verified Gas Consumption Results
 
-## Merkle Scalability Experiment
+| JSON Count | Individual Transactions | Individual Total Gas | Merkle Transactions | Merkle Total Gas |
+|---:|---:|---:|---:|---:|
+| 100 | 100 | 4,986,360 | 1 | 49,936 |
+| 1000 | 1000 | 49,887,252 | 1 | 49,948 |
+| 2229 | 2229 | 111,214,974 | 1 | 49,948 |
 
-Merkle Tree scalability was evaluated using:
+The values represent the mean of five repetitions.
 
-- N = 100
-- N = 1000
-- N = 2229
+For N = 2229, the average gas consumption per individual registration transaction was approximately 49,894.56 gas.
 
-The following metrics were measured:
+The Merkle-based method reduced total blockchain registration gas consumption by approximately 99.955% for this dataset size.
 
-- Merkle Tree construction time
-- Merkle Proof generation time
-- Merkle Proof verification time
-- Merkle Proof length
-- Proof verification success rate
+## Verified Blockchain Registration Time
 
-Multiple random proofs were generated and verified for each dataset size.
+The blockchain registration time was measured using Python time.perf_counter().
 
-The results are available in:
+The measurement starts before the transaction submission call and ends after the corresponding transaction receipt is obtained.
+
+For individual registration, the total time includes all sequential transactions and their receipts.
+
+The measurement includes transaction submission, receipt waiting, and associated software overhead.
+
+JSON hashing, Merkle Tree construction, and subsequent blockchain storage readback checks are excluded from the blockchain registration time.
+
+Results are reported as mean plus or minus sample standard deviation.
+
+| JSON Count | Individual Registration (s) | Merkle Registration (s) |
+|---:|---:|---:|
+| 100 | 4.303975 +/- 0.219903 | 0.043624 +/- 0.003516 |
+| 1000 | 43.654271 +/- 2.384307 | 0.044051 +/- 0.002006 |
+| 2229 | 95.778213 +/- 13.841196 | 0.038978 +/- 0.005613 |
+
+These measurements were obtained in the local Ganache environment and should not be interpreted as Ethereum mainnet transaction latencies.
+
+## Merkle Scalability Experiments
+
+Merkle Tree construction, proof generation, and proof verification were measured off-chain in Python using time.perf_counter_ns().
+
+For each dataset size:
+
+- Five Merkle Trees were constructed.
+- Ten randomly selected proofs were generated and verified per repetition.
+- Fifty proof verification measurements were collected.
+
+A total of 150 proof verification tests were performed.
+
+| JSON Count | Tree Build (ms) | Proof Generation (us) | Proof Verification (us) | Proof Length |
+|---:|---:|---:|---:|---:|
+| 100 | 0.170 | 7.912 | 15.822 | 7 |
+| 1000 | 2.030 | 24.204 | 27.390 | 10 |
+| 2229 | 4.744 | 47.612 | 30.140 | 12 |
+
+All 150 proof verification tests were successful.
+
+The proof generation and verification times exclude blockchain communication.
+
+Results are available in:
 
 ```text
 results/merkle_scalability_raw.csv
 results/merkle_scalability_summary.csv
 ```
 
-## Batch Size Experiment
+## Updated Verified Batch Size Experiments
 
-The effect of different batch sizes on blockchain performance was also evaluated.
+The effect of batch size on blockchain registration performance was evaluated using all 2,229 JSON files.
 
 The tested batch sizes were:
 
@@ -432,136 +422,305 @@ The tested batch sizes were:
 - 500
 - 2229
 
-For each batch size, separate Merkle Roots were generated and registered on the blockchain.
+Each configuration was repeated five times.
 
-The following metrics were measured:
+A total of 1,485 batch registration transactions were performed and successfully verified.
 
-- Number of blockchain transactions
-- Total gas consumption
-- Merkle Tree construction time
-- Blockchain registration time
-- Total pipeline time
+| Batch Size | Transactions | Total Gas | Blockchain Time (s) |
+|---:|---:|---:|---:|
+| 10 | 223 | 11,140,708 | 6.266858 |
+| 50 | 45 | 2,248,140 | 1.344537 |
+| 100 | 23 | 1,149,044 | 0.707659 |
+| 500 | 5 | 249,800 | 0.162702 |
+| 2229 | 1 | 49,960 | 0.037996 |
 
-Smaller batch sizes require more blockchain transactions.
+Increasing the batch size reduces the number of blockchain transactions and total gas consumption.
 
-Larger batch sizes reduce the number of transactions and overall gas consumption.
-
-The results are available in:
-
-```text
-results/batch_size_benchmark_raw.csv
-results/batch_size_benchmark_summary.csv
-```
-
-## Experimental Results
-
-The `results/` directory contains both raw and summarized experimental outputs.
-
-Included result files:
+For these experiments, pipeline time is defined as:
 
 ```text
-security_test_results.csv
-real_blockchain_benchmark_raw.csv
-real_blockchain_benchmark_summary.csv
-merkle_scalability_raw.csv
-merkle_scalability_summary.csv
-provenance_attack_results.csv
-signer_lifecycle_results.csv
-batch_size_benchmark_raw.csv
-batch_size_benchmark_summary.csv
+Pipeline Time =
+Merkle Tree Construction Time
++ Blockchain Registration Time
 ```
 
-These files allow the main experimental results to be reviewed without distributing the complete dataset.
+JSON hashing and subsequent storage verification are excluded from this pipeline measurement.
 
-## Sample Data
+## Ethereum Sepolia Testnet Validation
 
-The complete object detection output dataset is not included in the repository.
+The MerkleRegistry contract was deployed on the Ethereum Sepolia Testnet.
 
-Instead, a small number of sample JSON files are provided.
-
-Example:
+Contract address:
 
 ```text
-sample_json/
-├── original/
-│   └── 00003.json
-│
-└── modified/
-    └── 00003.json
+0x52f30AEF1B0e2c05D713A1AA5b39d090E54a6d44
 ```
 
-The original JSON file represents an unmodified detection output.
+Chain ID:
 
-The modified JSON file can be used to demonstrate integrity verification and manipulation detection.
+```text
+11155111
+```
 
-## Reproducibility
+Contract explorer:
 
-The repository is designed to allow the fundamental verification and security experiments to be reproduced without publishing the entire DIOR dataset or all 2,229 JSON detection outputs.
+https://sepolia.etherscan.io/address/0x52f30AEF1B0e2c05D713A1AA5b39d090E54a6d44
 
-A typical reproduction workflow is:
+The Merkle Root associated with BATCH_001 was retrieved from the Sepolia blockchain and compared with the locally calculated root.
 
-1. Install the required Python packages.
-2. Generate a local RSA key pair.
-3. Use the sample JSON file.
-4. Generate its SHA-256 hash.
-5. Sign the JSON data.
-6. Verify the digital signature.
-7. Construct a Merkle Tree.
-8. Generate and verify a Merkle Proof.
-9. Deploy the required Solidity contract using Remix.
-10. Connect to a local blockchain such as Ganache.
-11. Register the Merkle Root.
-12. Run the available security and performance scripts.
+The values matched successfully.
 
-Some scripts may require local paths, blockchain addresses, or environment-specific parameters to be updated before execution.
+## Sepolia Gas and Registration Time Measurements
+
+Additional Sepolia experiments were conducted to measure actual transaction gas consumption and registration latency.
+
+| Experiment | Gas Used | Hash-to-Receipt Time (s) | Root Readback |
+|---|---:|---:|---|
+| Initial Sepolia Registration | 139,824 | Not measured | Valid |
+| SFE8BA34A | 311,364 | 12.2509 | Valid |
+| S841664A3 | 354,358 | 8.6118 | Valid |
+
+The initial transaction was located and verified through Etherscan.
+
+For the two additional experiments, timing was separated into wallet-request-to-hash and hash-to-receipt intervals.
+
+| Batch ID | Wallet Request to Hash (s) | Hash to Receipt (s) | Total Time (s) |
+|---|---:|---:|---:|
+| SFE8BA34A | 29.1398 | 12.2509 | 41.3907 |
+| S841664A3 | 7.4344 | 8.6118 | 16.0462 |
+
+The hash-to-receipt interval does not include the time before the transaction hash was returned by the wallet.
+
+It is not necessarily identical to the exact network broadcast-to-inclusion latency.
+
+The Sepolia transactions were not direct calls to the MerkleRegistry contract. Their gas consumption includes additional wallet execution or delegation overhead.
+
+Therefore, the reported Sepolia gas values represent the entire transactions, not the isolated gas cost of the Merkle Root storage function.
+
+A direct and isolated Sepolia contract call measurement has not been established.
+
+The two timing measurements are individual observations and are not sufficient for a statistically representative network latency estimate.
+
+## Sepolia Transaction References
+
+Initial registration:
+
+https://sepolia.etherscan.io/tx/0x81ed17f150ddcf8ef7be27a80ee1307062fe16a81a933b4b803f284cd3e34b99
+
+Additional registration SFE8BA34A:
+
+https://sepolia.etherscan.io/tx/0x06f74a16833f7bee841afb5ef1030db1e797a1724cefc4a50708354bedfd0355
+
+## Sepolia-Referenced Individual Merkle Proof Verification
+
+An additional experiment was conducted for the individual detection output 00003.json.
+
+The Merkle Tree was constructed from all 2,229 original JSON files.
+
+The locally calculated Merkle Root was compared with BATCH_001 retrieved directly from the Sepolia blockchain.
+
+The roots matched successfully.
+
+Three verification scenarios were tested:
+
+| Test | Result |
+|---|---|
+| Original JSON and valid proof | ACCEPTED |
+| Modified JSON and original proof | REJECTED |
+| Original JSON and invalid proof | REJECTED |
+
+Additional measurements:
+
+- Merkle Proof length: 12
+- Proof generation time: 15.1 microseconds
+- Proof verification time: 39.2 microseconds
+- Sepolia Merkle Root retrieval time: approximately 0.232734 seconds
+- Successful test outcomes: 3/3
+
+These are single-run measurements.
+
+The proof verification was executed off-chain in Python against the Merkle Root retrieved from Sepolia.
+
+No transaction was sent during the proof verification experiment.
+
+This experiment should not be interpreted as Solidity-based on-chain Merkle Proof execution.
+
+## Running the Updated Verified Benchmark
+
+After deploying BenchmarkRegistry.sol, update the contract address in:
+
+```text
+scripts/real_blockchain_benchmark_verified.py
+```
+
+Run the preliminary storage verification test:
+
+```bash
+python scripts/real_blockchain_benchmark_verified.py --smoke-only
+```
+
+Run the complete benchmark:
+
+```bash
+python scripts/real_blockchain_benchmark_verified.py
+```
+
+The complete experiment requires the original JSON collection.
+
+## Running the Verified Batch Size Benchmark
+
+Update the BenchmarkRegistry contract address in:
+
+```text
+scripts/batch_size_benchmark_verified_v2.py
+```
+
+Run:
+
+```bash
+python scripts/batch_size_benchmark_verified_v2.py
+```
+
+The complete batch-size experiment requires all 2,229 original JSON files.
+
+## Running the Merkle Scalability Experiment
+
+```bash
+python scripts/merkle_scalability_test.py
+```
+
+The original detection output collection is required to reproduce the reported dataset sizes.
+
+## Running the Sepolia Measurement
+
+Run:
+
+```bash
+python scripts/sepolia_merkle_measurement_v2.py
+```
+
+Open the following local address in a browser with MetaMask installed:
+
+```text
+http://127.0.0.1:8766/sepolia
+```
+
+Connect the authorized wallet using the Sepolia Testnet.
+
+The script generates a new batch identifier, performs preliminary checks, and measures the transaction and receipt timing.
+
+The original Sepolia contract can only be used for new registrations by its authorized owner.
+
+Other users must deploy their own contract and update the configuration before performing registration experiments.
+
+No private keys are required by the measurement interface.
+
+## Running the Sepolia-Referenced Proof Test
+
+```bash
+python scripts/sepolia_individual_proof_test.py
+```
+
+This script requires the original JSON collection and the modified 00003.json file in the expected local directories.
+
+The script retrieves the registered Merkle Root from Sepolia and performs the verification tests off-chain.
+
+## Updated Experimental Result Files
+
+The current verified performance results are available in:
+
+```text
+results/verified_benchmark_raw_bb4291c0633a.csv
+results/verified_benchmark_summary_bb4291c0633a.csv
+results/verified_benchmark_transactions_bb4291c0633a.csv
+
+results/verified_batch_size_raw_642868661a25.csv
+results/verified_batch_size_summary_642868661a25.csv
+results/verified_batch_size_transactions_642868661a25.csv
+
+results/sepolia_merkle_SFE8BA34A.json
+results/sepolia_merkle_S841664A3.json
+results/sepolia_individual_proof_20261206_115404_137239.json
+```
+
+The transaction audit files include transaction identifiers, gas consumption, transaction status, and storage verification results.
+
+New local experiment outputs are saved in the sonuc directory.
+
+## Legacy Results and Experimental Corrections
+
+Earlier benchmark measurements reported approximately 22,200 gas per registration transaction.
+
+However, the earlier implementation did not explicitly verify:
+
+- The presence of deployed contract bytecode
+- Successful transaction receipt status
+- Successful storage readback
+
+During subsequent inspection, the old benchmark contract address returned an empty bytecode result in the available Ganache environment.
+
+This observation does not conclusively establish the historical state of the blockchain during the original experiments.
+
+Consequently, the earlier benchmark results were treated as unverified and the experiments were repeated using additional validation controls.
+
+The updated verified experiments report approximately 49,900 gas per registration transaction.
+
+Earlier results are preserved in:
+
+```text
+results/legacy_unverified/
+```
+
+These archived results should not be used as the primary performance results.
+
+The exact reason for the historical 92,014 gas measurement could not be established because the original logHash contract source code was not recovered.
+
+## Reproducibility and Sample Data
+
+A limited number of original and modified JSON samples are included in the repository.
+
+The sample data supports inspection of the JSON structure and basic integrity verification workflows.
+
+For scripts expecting the original local directory structure, the sample files should be copied into:
+
+```text
+orijinal_jsonlar/
+kontrol_jsonlar/
+```
+
+Some scripts require local path and contract address adjustments.
+
+Test RSA keys should be generated locally.
+
+The full-scale experiments require the original collection of 2,229 detection output JSON files, which is intentionally not distributed.
+
+The published sample files alone cannot reproduce the original full-dataset Merkle Root or all reported full-scale performance results.
+
+The published result files allow independent inspection of the recorded measurements.
 
 ## Security Notice
 
-Sensitive credentials are intentionally excluded from this repository.
+Sensitive credentials must not be committed to the repository.
 
-The repository does **not** contain:
+The following information is excluded from the intended distribution:
 
 - RSA private keys
 - Attacker private keys
 - MetaMask private keys
-- Ganache account private keys
-- Wallet seed phrases
-- Real wallet credentials
-- `.env` credential files
+- Ganache private keys
+- Wallet recovery phrases
+- Environment files containing credentials
 - Complete DIOR dataset
-- Complete collection of 2,229 JSON detection outputs
+- Complete detection output collection
 
-Private credentials should never be committed to a public GitHub repository.
-
-Test keys should be generated locally.
-
-## .gitignore
-
-The `.gitignore` file prevents sensitive or unnecessary files from being committed.
-
-Excluded data includes:
-
-- Environment files
-- Private key files
-- Generated signatures
-- Full dataset directories
-- Full JSON output directories
-- Python cache files
-- Local virtual environments
-- IDE configuration files
-
-## Important Notes
-
-- Contract addresses may change after every deployment.
-- Ganache account addresses may change if a new workspace is created.
-- Users should generate their own test RSA keys.
-- Users should deploy their own local smart contracts.
-- Private keys and wallet credentials must not be uploaded to GitHub.
-- The complete DIOR dataset is intentionally not distributed through this repository.
-- Only limited sample data is provided for reproducibility.
+Users should generate their own test keys and deploy their own local contracts.
 
 ## Author
 
-**Ezo Fidel Aytekin**
+Ezo Fidel Aytekin
 
 Electronics and Communication Engineering
+
+Kocaeli University
+
+Last experimental update: December 6, 2026

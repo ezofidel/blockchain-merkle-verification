@@ -1,0 +1,76 @@
+{
+  "network": "Sepolia",
+  "chain_id": 11155111,
+  "contract": "0x52f30AEF1B0e2c05D713A1AA5b39d090E54a6d44",
+  "batch_id": "BATCH_001",
+  "block_number": 12282114,
+  "timestamp_utc": "2026-12-06T11:54:04.136044+00:00",
+  "json_count": 2229,
+  "target_file": "00003.json",
+  "leaf_index": 0,
+  "local_root": "d429174472ed5bb99b7849a3a9112849ad55b73f149848dd3044c209c2781db2",
+  "sepolia_root": "d429174472ed5bb99b7849a3a9112849ad55b73f149848dd3044c209c2781db2",
+  "root_match": true,
+  "leaf_hash": "ff898b18b18209df32e2cb80ce9866c82f31c338796d07cefba17c1debb55e15",
+  "modified_leaf_hash": "02325158d5a3ce5e6c4a691efe9dc2d9e8bf35ebb3cef92aef3c0f74e72dc008",
+  "proof": [
+    {
+      "position": "right",
+      "hash": "8db85848099f1b72c6b2b485f66f26b3e7ba1b5aaf0612369092695c247e5747"
+    },
+    {
+      "position": "right",
+      "hash": "ec42ea6189bdf296e57ff9e5919ff4e7662964f31f86971a00f9e58efb64437c"
+    },
+    {
+      "position": "right",
+      "hash": "97fc0604a76f5e3ff1118736a61289b575f2b606bd651015eb6b66e3e73f22cd"
+    },
+    {
+      "position": "right",
+      "hash": "ca0035bc358d7bbe5f54bef68f85f28765a95e118410fd5994a1ee21f3b9dd4d"
+    },
+    {
+      "position": "right",
+      "hash": "1f8636ac37a8382e756ba41c130c4375262bf887c8caea0035c3139ccc738505"
+    },
+    {
+      "position": "right",
+      "hash": "702b6f118a839543512be339378b4c096be55e4c52f369d98dec77097f551146"
+    },
+    {
+      "position": "right",
+      "hash": "f13bbdfc0c908df684cb5bfee5ff1bdc108eca05f893bb1e98b551ce8f3e677c"
+    },
+    {
+      "position": "right",
+      "hash": "b6a6f535cf4ce893b379ec7bc30f1b479160e01a3978a785ee58bcec437b8e86"
+    },
+    {
+      "position": "right",
+      "hash": "25b525ee908e0ae9890758511bc9d6cd34933dcd0e686659e2b8c785e840ba25"
+    },
+    {
+      "position": "right",
+      "hash": "978c7768e28d854ee8e5f23f36d0c446eb285a416887b525732b01ffdca8dbe9"
+    },
+    {
+      "position": "right",
+      "hash": "b6ddba6dc93a8bf086ee5774eacca9ad96577407774581b5ccf240d2deede9b4"
+    },
+    {
+      "position": "right",
+      "hash": "6b30496610555dfd8a738bac133cf1e334be30265ada4bbecd3d8a95530ca9d7"
+    }
+  ],
+  "proof_length": 12,
+  "original_accepted": true,
+  "modified_accepted": false,
+  "invalid_proof_accepted": false,
+  "proof_generation_us_single": 15.1,
+  "proof_verification_us_single": 39.2,
+  "sepolia_root_read_s_single": 0.23273359999984677,
+  "verification_environment": "off-chain Python against on-chain Sepolia root",
+  "transaction_sent": false,
+  "passed": true
+}

@@ -25,7 +25,7 @@ contract BenchmarkRegistry {
     modifier onlyOwner() {
         require(
             msg.sender == owner,
-            "Yetkisiz kullanici"
+            "Unauthorized"
         );
         _;
     }
@@ -39,7 +39,7 @@ contract BenchmarkRegistry {
     {
         require(
             dataHash != bytes32(0),
-            "Hash bos olamaz"
+            "Empty hash"
         );
 
         individualHashes[recordId] = dataHash;
@@ -59,7 +59,7 @@ contract BenchmarkRegistry {
     {
         require(
             merkleRoot != bytes32(0),
-            "Merkle Root bos olamaz"
+            "Empty root"
         );
 
         merkleRoots[batchId] = merkleRoot;

@@ -1,0 +1,20 @@
+{
+  "network": "Sepolia",
+  "chain_id": 11155111,
+  "contract": "0x52f30AEF1B0e2c05D713A1AA5b39d090E54a6d44",
+  "batch_id": "SFE8BA34A",
+  "root": "0xd429174472ed5bb99b7849a3a9112849ad55b73f149848dd3044c209c2781db2",
+  "transaction_hash": "0x06f74a16833f7bee841afb5ef1030db1e797a1724cefc4a50708354bedfd0355",
+  "request_started_utc": "2026-12-06T11:46:56.182Z",
+  "request_to_hash_s": 29.139800000000047,
+  "receipt_seen_utc": "2026-12-06T11:47:37.573Z",
+  "hash_to_receipt_s": 12.250899999999907,
+  "request_to_receipt_s": 41.39069999999995,
+  "gas_used": 311364,
+  "status": 1,
+  "block_number": 12282084,
+  "actual_to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+  "direct_call": false,
+  "stored_root": "0xd429174472ed5bb99b7849a3a9112849ad55b73f149848dd3044c209c2781db2",
+  "readback_verified": true
+}
